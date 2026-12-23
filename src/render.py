@@ -13,5 +13,21 @@ env = Environment(
 	lstrip_blocks=True,
 	undefined=StrictUndefined,
 )
-template = env.get_template('data_handling.md.j2')
-print(template.render(**profile))
+
+from datetime import date
+
+SECTIONS = ['header', 'approved_tools', 'data_handling', 'meetings', 'incident_reporting', 'review']
+
+def render_policy(profile):
+	parts = []
+	for name in SECTIONS:
+		template = env.get_template(name + '.md.j2')
+		parts.append(template.render(**profile, today=date.today().isoformat()))
+	return '\n'.join(parts)
+
+text = render_policy(profile)
+
+out_dir = ROOT / 'output'
+out_dir.mkdir(exist_ok=True)
+(out_dir / 'policy.md').write_text(text)
+print('Wrote', out_dir / 'policy.md')

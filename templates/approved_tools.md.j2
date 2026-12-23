@@ -1,0 +1,15 @@
+## Approved AI Tools
+
+Only the following AI tools may be used for company work:
+
+{% for tool in tools.approved %}
+- {{ tool }}
+{% endfor %}
+
+{% if tools.personal_accounts_allowed %}
+Personal accounts may be used with approved tools, subject to the data handling rules in this policy.
+{% else %}
+Employees must use company-managed accounts. Personal AI accounts must not be used for company work.
+{% endif %}
+
+Any other AI tool must be reviewed and approved by {{ governance.policy_owner }} before use.

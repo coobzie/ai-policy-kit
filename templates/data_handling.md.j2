@@ -1,0 +1,24 @@
+  GNU nano 8.4                            templates/data_handling.md.j2                             Modified
+## Data Handling
+
+Employees must not enter confidential company information into any AI tool that is not on the approved list.
+
+{% if data.handles_customer_data %}
+Customer information, including names, contact details, and account records, must
+not be entered into AI tools unless the tool is approved and {{ governance.policy_owner }}
+has authorized the use.
+
+{% endif %}
+{% if data.handles_health_data %}
+Health information is especially sensitive. It must never be entered into an AI tool
+unless that tool has been specifically reviewed for this purpose and the use is
+approved in writing. Applicable privacy and health-data requirements continue to
+apply to all AI use.
+
+{% endif %}
+{% if data.upload_documents_to_ai %}
+Documents may be uploaded to approved AI tools only if they contain no customer, 
+health, or other restricted information.
+{% else %}
+Uploading company documents to AI tools is not permitted.
+{% endif %}

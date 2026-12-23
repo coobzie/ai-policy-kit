@@ -1,0 +1,30 @@
+## AI Meeting Tools
+
+{% if tools.ai_notetakers %}
+This section applies to any AI tool that records, transcribes, or summarizes meetings,
+including note-taking assistants built into video conferencing platforms.
+
+**Approved use.** Meeting hosts must tell all participants before recording or transcription
+begins. Some jurisdictions require the consent of every participant, so hosts must obtain
+it where required. If any participant objects, the AI tool must not be used. Meetings that
+include customers, vendors, or other outside parties require that notice be given in 
+advance wherever possible.
+
+**Restricted meetings.** AI meeting tools must not be used in meetings that cover legal matters,
+personnel or HR matters, security incidents, or other confidential topics
+{% if data.handles_health_data %}, or any discussion that includes health information
+{% endif %}, unless {{ governance.policy_owner }} has approved the use in writing.
+
+**Storage and retention.** Recordings, transcripts, and summaries must be stored only in
+approved company locations and must not be shared outside the company without authorization.
+They must be deleted when no longer needed for a business purpose.
+
+**Accuracy.** AI-generated summaries may contain errors. The meeting host is responsible for
+reviewing a summary before it is shared, and AI summaries must not be treated as the official
+record of a decision.
+{% else %}
+AI tools that record, transcribe, or summarize meetings are not permitted for company business.
+This includes note-taking assistants built into video conferencing platforms. Employees must not
+invited third-party AI note-taking tools into company meetings. Any request for an exception must
+be approved in writing by {{ governance.policy_owner }}.
+{% endif %}

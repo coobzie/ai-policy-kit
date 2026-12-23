@@ -1,0 +1,36 @@
+## Incident Reporting
+
+This section applies to any event in which an AI tool is misused, behaves in a way that puts
+company or customer information at risk, or causes information to be exposed, whether the
+event is certain or only suspected.
+
+**What must be reported.** Employees must report any of the following:
+- Confidential, customer, or restricted information entered into an AI tool that is not approved,
+or into an approved tool in a way this policy does not allow.
+- Use of an unapproved AI tool, by themselves or others, for company work.
+- AI output that appears to expose another persons information, or that contains sensitive information
+the employee did not expect to see.
+- Attempts to manipulate an AI tool into ignoring its rules or revealing information it should not reveal.
+- Loss or compromise of an account used to access an approved AI tool.
+
+**How to report.** Reports must be made without delay, and in any case within {{ governance.incident_report_hours }}
+hours of discovery, to {{ governance.incident_contact }}. A report should state what happened,
+and when it occurred. An employee who is unsure whether an event is reportable must report it anyway.
+
+**What not to do.** Employees must not attempt to hide, delete, or fix the problem on their own,
+and must not repeat the action to test what happened. Screenshots, chat history, and account
+details should be kept so the event can be reviewed.
+
+**Protection for good-faith reports.** Employees who report an event honestly and promptly
+will not be disciplined for the report itself. Deliberate misuse, concealment of an incident,
+or repeated disregard of this policy will remain subject to disciplinary action.
+
+**Handling of reports.** {{ governance.policy_owner }} is responsible for recording each report,
+assessing its seriousness, limiting further exposure, and deciding whether further action is needed.
+{% if data.handles_customer_data or data.handles_health_data %}Because the company handles {% if data.
+handles_health_data%}health information and {% endif %}customer information, the assessment must
+include whether legal, contractual, or regulatory notification duties apply, and whether affected
+individuals or customers must be told.{% endif %} Lessons from each incident must be used to improve
+this policy and related training.
+
+
