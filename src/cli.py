@@ -11,6 +11,7 @@ def main():
 
 	profile = load_profile(args.profile)
 	text = render_policy(profile)
+	Path(args.out).parent.mkdir(parents=True, exist_ok=True)
 	Path(args.out).write_text(text)
 	print('Wrote', args.out)
 
