@@ -1,7 +1,9 @@
 import argparse
 from pathlib import Path
 from render import load_profile, render_policy
-
+import sys
+import yaml
+from validate import validate_profile
 
 def main():
 	parser = argparse.ArgumentParser(description='Generate an AI acceptable use policy draft from a company profile.')
@@ -9,7 +11,22 @@ def main():
 	parser.add_argument('--out', default='policy.md', help='where to write the policy')
 	args = parser.parse_args()
 
-	profile = load_profile(args.profile)
+	try:
+		profile = load_profile(args.profile)
+	except FileNotFoundError:
+		print('Error: could not find the profile file', args.profile)
+		sys.exit(1)
+	except yaml.YAMLError:
+		print('Error: the profile file is not valid YAML. Check the indentation and colons.')
+		sys.exit(1)
+
+	errors = validate_profile(profile)
+	if errors:
+		print('The profile has problems:')
+		for e in errors:
+			print(' -', e)
+		sys.exit(1)
+
 	text = render_policy(profile)
 	Path(args.out).parent.mkdir(parents=True, exist_ok=True)
 	Path(args.out).write_text(text)
