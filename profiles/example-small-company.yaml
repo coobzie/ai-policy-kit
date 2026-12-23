@@ -1,0 +1,21 @@
+company:
+  name: Example Company
+  size: 25
+  industry: Healthcare
+data:
+  handles_customer_data: true
+  handles_health_data: true
+  handles_sources_code: false
+tools:
+  approved:
+    - ChatGPT Team
+    - Microsoft Copilot
+  personal_accounts_allowed: false
+decisions:
+  ai_used_in_hiring: false
+  ai_used_in_customer_decisions: false
+governance:
+  policy_owner: Office Manager
+  incident_contact: security@example.com
+  review_months: 12
+
