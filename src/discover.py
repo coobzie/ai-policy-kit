@@ -1,0 +1,43 @@
+from pathlib import Path
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def load_services():
+	with open(ROOT / 'data' / 'ai_services.yaml') as f:
+		return yaml.safe_load(f)
+
+
+def read_domains(path):
+	domains = []
+	for line in Path(path).read_text().splitlines():
+		line = line.strip().lower().rstrip('.')
+		if line and not line.startswith('#'):
+			domains.append(line)
+	return domains
+
+def domain_matches(domain, known):
+	return domain == known or domain.endswith('.' + known)
+
+def find_services(domains, services):
+	found = {}
+	for service in services:
+		for domain in domains:
+			for known in service['domains']:
+				if domain_matches(domain, known):
+					found.setdefault(service['name'], set()).add(domain)
+	return found
+
+
+
+def split_by_approval(found, approved):
+	approved_lower = [a.lower() for a in approved]
+	ok = {}
+	shadow = {}
+	for name, hits in found.items():
+		if any(name.lower() in a for a in approved_lower):
+			ok[name] = hits
+		else:
+			shadow[name] = hits
+	return ok, shadow

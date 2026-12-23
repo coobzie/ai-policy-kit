@@ -4,11 +4,13 @@ from render import load_profile, render_policy
 import sys
 import yaml
 from validate import validate_profile
+from discover import load_services, read_domains, find_services, split_by_approval
 
 def main():
 	parser = argparse.ArgumentParser(description='Generate an AI acceptable use policy draft from a company profile.')
 	parser.add_argument('--profile', required=True, help='path to the YAML profile')
 	parser.add_argument('--out', default='policy.md', help='where to write the policy')
+	parser.add_argument('--domains', help='optional text file of domains seen on the network, one per line')
 	args = parser.parse_args()
 
 	try:
@@ -26,6 +28,17 @@ def main():
 		for e in errors:
 			print(' -', e)
 		sys.exit(1)
+
+	if args.domains:
+		found = find_services(read_domains(args.domains), load_services())
+		ok, shadow = split_by_approval(found, profile['tools']['approved'])
+		print('Approved AI services seen on the network:')
+		for name in sorted(ok):
+			print(' -', name, '(' + ', '.join(sorted(ok[name])) + ')')
+		print('AI services seen but NOT on the approved list:')
+		for name in sorted(shadow):
+			print(' -', name, '(' + ', '.join(sorted(shadow[name])) + ')')
+		print()
 
 	text = render_policy(profile)
 	Path(args.out).parent.mkdir(parents=True, exist_ok=True)

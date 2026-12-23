@@ -1,0 +1,23 @@
+- name: ChatGPT
+  domains:
+      - chatgpt.com
+      - openai.com
+- name: Claude
+  domains:
+       - claude.ai
+       - anthropic.com
+- name: Microsoft Copilot
+  domains:
+      - copilot.microsoft.com
+- name: Google Gemini
+  domains:
+      - gemini.google.com
+- name: Perplexity
+  domains:
+      - perplexity.ai
+- name: Otter.ai
+  domains:
+      - otter.ai
+- name: Fireflies.ai
+  domains:
+      - fireflies.ai

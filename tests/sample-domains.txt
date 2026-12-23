@@ -1,0 +1,9 @@
+# sample network export
+www.google.com
+chatgpt.com
+www.claude.ai
+otter.ai
+api.fireflies.ai
+notchatgpt.com
+chatgpt.com.evil.example
+example.com
