@@ -45,6 +45,27 @@ def validate_profile(profile):
 			ok = isinstance(value, expected)
 		if not ok:
 			errors.append(field + ' must be ' + TYPE_NAMES[expected] + '.')
+
+	approved = get_value(profile, 'tools.approved')
+	if isinstance(approved, list):
+		if len(approved) == 0:
+			errors.append('tools.approved must list at least one tool.')
+		for item in approved:
+			if not isinstance(item, str) or not item.strip():
+				errors.append('tools.approved must contain only tool names written as text.')
+				break
+
+	for field in ('governance.review_months', 'governance.incident_report_hours'):
+		value = get_value(profile, field)
+		if isinstance(value, int) and not isinstance(value, bool) and value < 1:
+			errors.append(field + ' must be 1 or greater.')
+
+	for field, expected in REQUIRED_FIELDS.items():
+		if expected is str:
+			value = get_value(profile, field)
+			if isinstance(value, str) and not value.strip():
+				errors.append(field + ' must not be blank.')
+				
 	return errors
 
 

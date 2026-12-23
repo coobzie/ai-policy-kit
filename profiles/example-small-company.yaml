@@ -5,7 +5,7 @@ company:
 data:
   handles_customer_data: true
   handles_health_data: true
-  handles_sources_code: false
+  handles_source_code: false
   upload_documents_to_ai: true
 tools:
   approved:
