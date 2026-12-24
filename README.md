@@ -44,13 +44,13 @@ Each question changes the generated policy.
 | company.industry | text | Not used by a template yet |
 | data.handles_customer_data | true/false | Adds a rule against entering customer information into unapproved AI tools |
 | data.handles_health_data | true/false | Adds stricter handling rules for health information, and extra review in meeting and incident sections |
-| data.handles_source_code | true/false | Not used by a template yet |
+| data.handles_source_code | true/false | Adds a rule about intellectual property and review of AI-generated code |
 | data.upload_documents_to_ai | true/false | Allows document uploads to approved tools only if the documents contain no restricted information, or prohibits uploads |
 | tools.approved | list | Fills the approved tools section |
 | tools.personal_accounts_allowed | true/false | Allows or prohibits personal AI accounts |
 | tools.ai_notetakers | true/false | Sets rules for AI meeting tools, or prohibits them |
-| decisions.ai_used_in_hiring | true/false | Not used by a template yet |
-| decisions.ai_used_in_customer_decisions | true/false | Not used by a template yet |
+| decisions.ai_used_in_hiring | true/false | Adds human review, bias review, and notice requirements for hiring decisions |
+| decisions.ai_used_in_customer_decisions | true/false | Adds human review and a way for customers to ask for a person to review the outcome |
 | governance.policy_owner | text | Names the person who approves exceptions and owns the policy |
 | governance.incident_contact | text | Names who employees report incidents to |
 | governance.incident_report_hours | number | Sets how quickly incidents must be reported |
