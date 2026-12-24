@@ -11,9 +11,9 @@ include customers, vendors, or other outside parties require that notice be give
 advance wherever possible.
 
 **Restricted meetings.** AI meeting tools must not be used in meetings that cover legal matters,
-personnel or HR matters, security incidents, or other confidential topics
-{% if data.handles_health_data %}, or any discussion that includes health information
-{% endif %}, unless {{ governance.policy_owner }} has approved the use in writing.
+personnel or HR matters, security incidents, or other confidential topics {%- if data.handles_health_data %},
+or any discussion that includes health information{%- endif %}, unless {{ governance.policy_owner }} 
+has approved the use in writing.
 
 **Storage and retention.** Recordings, transcripts, and summaries must be stored only in
 approved company locations and must not be shared outside the company without authorization.
