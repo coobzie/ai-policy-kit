@@ -41,7 +41,8 @@ Each question changes the generated policy.
 |---|---|---|
 | company.name | text | Company name in the policy header |
 | company.size | number | Not used by a template yet |
-| company.industry | text | Not used by a template yet |
+| company.industry | text | Printed in the policy header |
+| compliance.frameworks | text | Adds framework-specific requirements. Allowed values: hipaa, pci_dss |
 | data.handles_customer_data | true/false | Adds a rule against entering customer information into unapproved AI tools |
 | data.handles_health_data | true/false | Adds stricter handling rules for health information, and extra review in meeting and incident sections |
 | data.handles_source_code | true/false | Adds a rule about intellectual property and review of AI-generated code |
@@ -79,7 +80,7 @@ The report lists AI services that are approved in your profile, and AI services 
 - Discovery sees domain names only. It does not detect AI features built into other apps, or use on personal devices outside the network.
 - The templates are general. They do not address rules specific to a country, state, or industry, and they have not been reviewed by a lawyer (see the notice at the top).
 - v0.1 is clone-and-run. It cannot yet be installed with pip.
-
+- Framework clauses are general and not legal advice.
 ## Contributing
 
 - Add services to `data/ai_services.yaml`.

@@ -21,4 +21,6 @@ governance:
   incident_contact: security@example.com
   review_months: 12
   incident_report_hours: 24
-
+compliance:
+  frameworks:
+    - hipaa

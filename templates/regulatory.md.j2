@@ -1,0 +1,26 @@
+## Regulatory Requirements
+
+{% if compliance.frameworks %}
+The company has identified the following requirements as applying to its use of AI tools.
+Employees must follow them in addition to the other rules in this policy.
+
+{% if 'hipaa' in compliance.frameworks %}
+**HIPAA.** Protected health information must not be entered into any AI tool unless the company 
+has confirmed that the use is permitted under HIPAA, including a business associated agreement with 
+the tool provider where one is required. Employees must use only the minimum amount of protected health 
+information needed for the task. Any suspected exposure of protected health information must be reported 
+immediately under the incident reporting section of this policy and assessed against HIPAA breach 
+notification requirements.
+
+{% endif %}
+{% if 'pci_dss' in compliance.frameworks %}
+**PCI DSS.** Payment card data, including card numbers, expiration dates, and security codes, 
+must never be entered into an AI tool. Any suspected exposure of payment card data must be reported 
+immediately under the incident reporting section of this policy.
+
+{% endif %}
+{% else %}
+No specific regulatory framework has been identified for this policy. The company is responsible 
+for confirming which laws, regulations, and contracts apply to its use of AI tools, and for 
+updating this policy to reflect them.
+{% endif %}

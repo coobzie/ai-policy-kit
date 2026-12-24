@@ -29,13 +29,41 @@ def test_no_ai_decisions_statement_when_both_flags_false():
 
 def test_all_flags_true_and_all_flags_false_render_cleanly():
 	for value in (True, False):
-		p = good_profile()
-		for section in ('data', 'decisions'):
-			for key in p[section]:
-				p[section][key] = value
-		for key in ('personal_accounts_allowed', 'ai_notetakers'):
-			p['tools'][key] = value
-		assert validate_profile(p) == []
-		text = render_policy(p)
-		assert len(text) > 0
-		assert '\n,' not in text
+		for frameworks in (['hipaa', 'pci_dss'], []):
+			p = good_profile()
+			for section in ('data', 'decisions'):
+				for key in p[section]:
+					p[section][key] = value
+			for key in ('personal_accounts_allowed', 'ai_notetakers'):
+				p['tools'][key] = value
+			p['compliance']['frameworks'] = frameworks
+			assert validate_profile(p) == []
+			text = render_policy(p)
+			assert len(text) > 0
+			assert '\n,' not in text
+
+def test_hipaa_clause_appears_without_pci():
+	p = good_profile()
+	p['compliance']['frameworks'] = ['hipaa']
+	text = render_policy(p)
+	assert 'HIPAA' in text
+	assert 'PCI DSS' not in text
+
+def test_both_frameworks_appear():
+	p = good_profile()
+	p['compliance']['frameworks'] = ['hipaa', 'pci_dss']
+	text = render_policy(p)
+	assert 'HIPAA' in text
+	assert 'PCI DSS' in text
+
+def test_no_framework_fallback_statement():
+	p = good_profile()
+	p['compliance']['frameworks'] = []
+	text = render_policy(p)
+	assert 'No specific regulatory framework' in text
+	assert 'HIPAA' not in text
+
+def test_industry_label_appears_in_header():
+	p = good_profile()
+	p['company']['industry'] = 'healthcare'
+	assert 'healthcare' in render_policy(p)
