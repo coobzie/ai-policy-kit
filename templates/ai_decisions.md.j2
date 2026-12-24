@@ -1,0 +1,25 @@
+## Decisions That Affect People
+
+{% if decisions.ai_used_in_hiring or decisions.ai_used_in_customer_decisions %}
+AI tools may assist with decisions that affect people only under the conditions inside this section.
+
+**Human decision-making.** A person must make every final decision. AI output may inform a decision 
+but must not be the sole basis for it.
+
+{% if decisions.ai_used_in_hiring %}
+**Hiring and employment.** When AI is used to screen candidates, rank applicants, or support 
+employment decisions, a person must review the results, and the company must be able to explain
+the reasons for each decision. The tool must be reviewed for bias before it is used and at 
+regular intervals afterward. Candidates must be told that AI is part of the process where required.
+
+{% endif %}
+{% if decisions.ai_used_in_customer_decisions %}
+**Customer decisions.** When AI is used to make or support decisions about customers, such as 
+eligibility, pricing, or access to service, a person must review the outcome, customers must have
+a way to ask for human review, and the company must keep a record of how the tool was used.
+
+{% endif %}
+{% else %}
+The company does not use AI to make or support decisions about employees, applicants, or customers. 
+Employees must not use AI tools for those purposes without prior written approval from {{ governance.policy_owner }}.
+{% endif %}

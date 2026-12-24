@@ -4,7 +4,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from datetime import date
 
 ROOT = Path(__file__).resolve().parent.parent
-SECTIONS = ['header', 'approved_tools', 'data_handling', 'meetings', 'incident_reporting', 'review']
+SECTIONS = ['header', 'approved_tools', 'data_handling', 'meetings', 'ai_decisions', 'incident_reporting', 'review']
 
 def load_profile(path):
     with open(path) as f:
