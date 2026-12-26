@@ -1,4 +1,4 @@
-from discover import domain_matches, find_services, split_by_approval, approved_but_unseen
+from discover import domain_matches, find_services, split_by_approval, approved_but_unseen, load_services
 
 SERVICES = [{'name': 'ChatGPT', 'domains': ['chatgpt.com']}]
 
@@ -43,3 +43,19 @@ def test_no_unseen_tools_gives_empty_list():
 def test_nothing_seen_means_every_approved_tool_is_unseen():
 	approved = ['ChatGPT Team', 'Microsoft Copilot']
 	assert approved_but_unseen({}, approved) == approved
+
+def test_every_service_entry_is_well_formed():
+	for service in load_services():
+		assert service['name'].strip(), 'service name must not be blank'
+		assert service['domains'], 'no domains listed for ' + service['name']
+		for d in service['domains']:
+			assert d == d.lower(), 'domain must be lowercase: ' + d
+			assert ' ' not in d, 'domain must not contain spaces: ' + d
+			assert not d.startswith('.'), 'domain must not start with a dot: ' + d
+			assert '/' not in d, 'domain must not contain a path or scheme: ' + d
+
+def test_no_domain_is_listed_under_two_services():
+	all_domains = []
+	for service in load_services():
+		all_domains.extend(service['domains'])
+	assert len(all_domains) == len(set(all_domains)), 'a domain appears more than once'
