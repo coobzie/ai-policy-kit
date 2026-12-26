@@ -4,7 +4,7 @@ This tool generates a sample AI acceptable use policy for a business. It is mean
 
 > **Important:** The output is a draft and is not legal advice. Review it against local law, industry requirements, and your own situation before adopting it.
 
-**Status:** v0.2, early release. Tested with Python 3.13.
+**Status:** v0.3, early release. Tested with Python 3.13.
 
 ## Quick start
 
@@ -18,6 +18,25 @@ python src/cli.py --profile profiles/example-small-company.yaml --out my-policy.
 ```
 
 This generates a policy for a made-up company. See the [example policy](examples/example-co-policy.md) for what the output looks like.
+
+## Web form
+
+If you would rather not edit a YAML file, use the web form. It will ask all the same questions in a more user friendly UI and produce the same policy for review with an option to download.
+
+```bash
+pip install -r requirements-ui.txt
+streamlit run src/ui.py --server.address localhost
+```
+
+Open the address it prints (usually http://localhost:8501) in your browser, fill out the form, and click **Generate policy**.
+
+**Discovery.** You can also upload a txt file of domains, one per line, to see which AI services appear on your network. The report shows already approved and seen, unseen, and not approved domains.
+
+**Privacy.** The form runs on your own computer. It does not save answers or uploaded files.
+
+>** Do not host this form publicly with real company data.** A hosted copy would send your answers and domain lists to a server. That is outside the privacy promise of this tool.
+
+The command-line version still works for those who prefer, or want to automate it. See the quick start above!
 
 ## Make it your own
 

@@ -1,7 +1,13 @@
 # Changelog
 
+## v0.3.0
+###Added
+- Web form (Streamlit) that generates the same policy as the CLI, with download button.
+- Domain list upload, with three discovery reports
+###Changed
+- Split parse_domains out of read_domains so the CLI and form share one parser.
 
-## c0.2.2
+## v0.2.0
 ### Added
 - Regulatory requirements section drivern by compliance.frameworks (HIPAA, PCI DSS)
 - Section for decisions that affect people (hiring, customer decisions)
