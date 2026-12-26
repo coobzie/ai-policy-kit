@@ -1,11 +1,10 @@
 company:
   name: Example Company
-  size: 25
   industry: Healthcare
 data:
   handles_customer_data: true
   handles_health_data: true
-  handles_source_code: false
+  handles_source_code: true
   upload_documents_to_ai: true
 tools:
   approved:
@@ -14,11 +13,13 @@ tools:
   personal_accounts_allowed: false
   ai_notetakers: true
 decisions:
-  ai_used_in_hiring: false
-  ai_used_in_customer_decisions: false
+  ai_used_in_hiring: true
+  ai_used_in_customer_decisions: true
 governance:
   policy_owner: Office Manager
   incident_contact: security@example.com
   review_months: 12
   incident_report_hours: 24
-
+compliance:
+  frameworks:
+    - hipaa

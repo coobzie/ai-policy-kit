@@ -41,4 +41,15 @@ def test_zero_review_months_is_rejected():
 	errors = validate_profile(p)
 	assert 'governance.review_months must be 1 or greater.' in errors
 
+def test_unknown_framework_is_rejected():
+	p = good_profile()
+	p['compliance']['frameworks'] = ['not_a_framework']
+	errors = validate_profile(p)
+	assert any('unknown value' in e for e in errors)
+
+def test_empty_framework_list_is_valid():
+	p = good_profile()
+	p['compliance']['frameworks'] = []
+	assert validate_profile(p) == []
+
 

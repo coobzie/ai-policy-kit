@@ -4,7 +4,7 @@ from render import load_profile, render_policy
 import sys
 import yaml
 from validate import validate_profile
-from discover import load_services, read_domains, find_services, split_by_approval
+from discover import load_services, read_domains, find_services, split_by_approval, approved_but_unseen
 
 def main():
 	parser = argparse.ArgumentParser(description='Generate an AI acceptable use policy draft from a company profile.')
@@ -38,6 +38,13 @@ def main():
 		print('AI services seen but NOT on the approved list:')
 		for name in sorted(shadow):
 			print(' -', name, '(' + ', '.join(sorted(shadow[name])) + ')')
+		missing = approved_but_unseen(found, profile['tools']['approved'])
+		print('Approved tools not seen on the network:')
+		for tool in missing:
+			print(' -', tool)
+		if not missing:
+			print(' - none')
+		print('Note: not seen does not prove a tool is unused. It may be used from other networks or devices.')
 		print()
 
 	text = render_policy(profile)

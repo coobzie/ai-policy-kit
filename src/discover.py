@@ -41,3 +41,11 @@ def split_by_approval(found, approved):
 		else:
 			shadow[name] = hits
 	return ok, shadow
+
+def approved_but_unseen(found, approved):
+	seen_names = [name.lower() for name in found]
+	missing = []
+	for tool in approved:
+		if not any(name in tool.lower() for name in seen_names):
+			missing.append(tool)
+	return missing

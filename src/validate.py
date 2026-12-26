@@ -1,8 +1,8 @@
 MISSING = object()
+ALLOWED_FRAMEWORKS = ('hipaa', 'pci_dss')
 
 REQUIRED_FIELDS = {
 	'company.name': str,
-	'company.size': int,
 	'company.industry': str,
 	'data.handles_customer_data': bool,
 	'data.handles_health_data': bool,
@@ -17,6 +17,7 @@ REQUIRED_FIELDS = {
 	'governance.incident_contact': str,
 	'governance.incident_report_hours': int,
 	'governance.review_months': int,
+	'compliance.frameworks': list,
 }
 
 TYPE_NAMES = {str: 'text', int: 'a whole number', bool: 'true or false', list: 'a list'}
@@ -66,6 +67,12 @@ def validate_profile(profile):
 			if isinstance(value, str) and not value.strip():
 				errors.append(field + ' must not be blank.')
 				
+	frameworks = get_value(profile, 'compliance.frameworks')
+	if isinstance(frameworks, list):
+		for f in frameworks:
+			if f not in ALLOWED_FRAMEWORKS:
+				errors.append('compliance.frameworks contains an unknown value: ' + str(f) + '. Allowed values: ' + ', '.join(ALLOWED_FRAMEWORKS) + '.')
+			
 	return errors
 
 

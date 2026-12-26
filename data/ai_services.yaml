@@ -21,3 +21,20 @@
 - name: Fireflies.ai
   domains:
       - fireflies.ai
+- name: Cursor
+  domains:
+      - cursor.sh
+- name: Zoom ZoomMate
+  domains:
+      - zoommate.zoom.us
+      - zoommate.com
+- name: Midjourney
+  domains:
+      - midjourney.com
+- name: Grok
+  domains:
+      - grok.com
+- name: Meta AI
+  domains:
+      - meta.ai
+

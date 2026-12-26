@@ -1,10 +1,10 @@
 # AI Policy Kit
 
-This tool generates a sample AI acceptable use policy for a business. It is meant for small companies that have no compliance or AI professionals on staff. The generated policy covers approved tools, data handling, AI meeting tools, incident reporting, and policy review.
+This tool generates a sample AI acceptable use policy for a business. It is meant for small companies that have no compliance or AI professionals on staff. The generated policy covers approved tools, data handling, AI meeting tools, incident reporting, policy review, regulatory requirements and decisions that affect people.
 
 > **Important:** The output is a draft and is not legal advice. Review it against local law, industry requirements, and your own situation before adopting it.
 
-**Status:** v0.1, early release. Tested with Python 3.13.
+**Status:** v0.2, early release. Tested with Python 3.13.
 
 ## Quick start
 
@@ -40,17 +40,17 @@ Each question changes the generated policy.
 | Field | Type | What it changes |
 |---|---|---|
 | company.name | text | Company name in the policy header |
-| company.size | number | Not used by a template yet |
-| company.industry | text | Not used by a template yet |
+| company.industry | text | Printed in the policy header |
+| compliance.frameworks | text | Adds framework-specific requirements. Allowed values: hipaa, pci_dss |
 | data.handles_customer_data | true/false | Adds a rule against entering customer information into unapproved AI tools |
 | data.handles_health_data | true/false | Adds stricter handling rules for health information, and extra review in meeting and incident sections |
-| data.handles_source_code | true/false | Not used by a template yet |
+| data.handles_source_code | true/false | Adds a rule about intellectual property and review of AI-generated code |
 | data.upload_documents_to_ai | true/false | Allows document uploads to approved tools only if the documents contain no restricted information, or prohibits uploads |
 | tools.approved | list | Fills the approved tools section |
 | tools.personal_accounts_allowed | true/false | Allows or prohibits personal AI accounts |
 | tools.ai_notetakers | true/false | Sets rules for AI meeting tools, or prohibits them |
-| decisions.ai_used_in_hiring | true/false | Not used by a template yet |
-| decisions.ai_used_in_customer_decisions | true/false | Not used by a template yet |
+| decisions.ai_used_in_hiring | true/false | Adds human review, bias review, and notice requirements for hiring decisions |
+| decisions.ai_used_in_customer_decisions | true/false | Adds human review and a way for customers to ask for a person to review the outcome |
 | governance.policy_owner | text | Names the person who approves exceptions and owns the policy |
 | governance.incident_contact | text | Names who employees report incidents to |
 | governance.incident_report_hours | number | Sets how quickly incidents must be reported |
@@ -58,7 +58,7 @@ Each question changes the generated policy.
 
 ## Discovery
 
-The tool can also look for AI services a company is already using. Give it a plain text file of domains seen on the network, one domain per line. Lines starting with `#` are ignored.
+The tool can also look for AI services a company is already using as well as approved tools not seen on the network. Give it a plain text file of domains seen on the network, one domain per line. Lines starting with `#` are ignored.
 
 ```bash
 python src/cli.py --profile my-profile.yaml --domains my-domains.txt --out my-policy.md
@@ -79,7 +79,8 @@ The report lists AI services that are approved in your profile, and AI services 
 - Discovery sees domain names only. It does not detect AI features built into other apps, or use on personal devices outside the network.
 - The templates are general. They do not address rules specific to a country, state, or industry, and they have not been reviewed by a lawyer (see the notice at the top).
 - v0.1 is clone-and-run. It cannot yet be installed with pip.
-
+- Framework clauses are general and not legal advice.
+- Discovery cannot search a path, this can be a problem when AI tools can be accessed via a general website like Grok via X.
 ## Contributing
 
 - Add services to `data/ai_services.yaml`.
