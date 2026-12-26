@@ -1,4 +1,4 @@
-from discover import domain_matches, find_services, split_by_approval
+from discover import domain_matches, find_services, split_by_approval, approved_but_unseen
 
 SERVICES = [{'name': 'ChatGPT', 'domains': ['chatgpt.com']}]
 
@@ -29,3 +29,17 @@ def test_unapproved_service_is_flagged_as_shadows():
 	ok, shadow = split_by_approval(found, ['ChatGPT Team'])
 	assert 'ChatGPT' in ok
 	assert 'Claude' in shadow
+
+def test_unseen_tool_is_listed():
+	found = {'ChatGPT': {'chatgpt.com'}}
+	approved = ['ChatGPT Team', 'Microsoft Copilot']
+	assert approved_but_unseen(found, approved) == ['Microsoft Copilot']
+
+def test_no_unseen_tools_gives_empty_list():
+	found = {'ChatGPT': {'chatgpt.com'}, 'Microsoft Copilot': {'copilot.microsoft.com'}}
+	approved = ['ChatGPT Team', 'Microsoft Copilot']
+	assert approved_but_unseen(found, approved) == []
+
+def test_nothing_seen_means_every_approved_tool_is_unseen():
+	approved = ['ChatGPT Team', 'Microsoft Copilot']
+	assert approved_but_unseen({}, approved) == approved
