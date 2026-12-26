@@ -3,7 +3,6 @@ ALLOWED_FRAMEWORKS = ('hipaa', 'pci_dss')
 
 REQUIRED_FIELDS = {
 	'company.name': str,
-	'company.size': int,
 	'company.industry': str,
 	'data.handles_customer_data': bool,
 	'data.handles_health_data': bool,

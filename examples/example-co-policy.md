@@ -1,8 +1,9 @@
 # AI Acceptable Use Policy
 
 - **Company:** Example Company
+- **Industry:** Healthcare
 - **Policy owner:** Office Manager
-- **Date generated:** 2026-12-24
+- **Date generated:** 2026-12-26
 - **Status:** DRAFT. This document is a starting point and requires review and approval by the company
 before adoption. It is not legal advice.
 ## Approved AI Tools
@@ -15,7 +16,6 @@ Only the following AI tools may be used for company work:
 Employees must use company-managed accounts. Personal AI accounts must not be used for company work.
 
 Any other AI tool must be reviewed and approved by Office Manager before use.
-  GNU nano 8.4                            templates/data_handling.md.j2                             Modified
 ## Data Handling
 
 Employees must not enter confidential company information into any AI tool that is not on the approved list.
@@ -29,8 +29,26 @@ unless that tool has been specifically reviewed for this purpose and the use is
 approved in writing. Applicable privacy and health-data requirements continue to
 apply to all AI use.
 
+Source code, configuration files, and technical documentation are company and intellectual property.
+They must not be entered into an AI tool unless the tool is approved for that purpose. Employees must 
+review all AI-generated code before it is used, and must check it for security problems and licensing 
+restrictions before adding it to any company systems.
+
 Documents may be uploaded to approved AI tools only if they contain no customer, 
 health, or other restricted information.
+
+## Regulatory Requirements
+
+The company has identified the following requirements as applying to its use of AI tools.
+Employees must follow them in addition to the other rules in this policy.
+
+**HIPAA.** Protected health information must not be entered into any AI tool unless the company 
+has confirmed that the use is permitted under HIPAA, including a business associated agreement with 
+the tool provider where one is required. Employees must use only the minimum amount of protected health 
+information needed for the task. Any suspected exposure of protected health information must be reported 
+immediately under the incident reporting section of this policy and assessed against HIPAA breach 
+notification requirements.
+
 
 ## AI Meeting Tools
 
@@ -55,6 +73,23 @@ They must be deleted when no longer needed for a business purpose.
 **Accuracy.** AI-generated summaries may contain errors. The meeting host is responsible for
 reviewing a summary before it is shared, and AI summaries must not be treated as the official
 record of a decision.
+
+## Decisions That Affect People
+
+AI tools may assist with decisions that affect people only under the conditions inside this section.
+
+**Human decision-making.** A person must make every final decision. AI output may inform a decision 
+but must not be the sole basis for it.
+
+**Hiring and employment.** When AI is used to screen candidates, rank applicants, or support 
+employment decisions, a person must review the results, and the company must be able to explain
+the reasons for each decision. The tool must be reviewed for bias before it is used and at 
+regular intervals afterward. Candidates must be told that AI is part of the process where required.
+
+**Customer decisions.** When AI is used to make or support decisions about customers, such as 
+eligibility, pricing, or access to service, a person must review the outcome, customers must have
+a way to ask for human review, and the company must keep a record of how the tool was used.
+
 
 ## Incident Reporting
 
@@ -95,19 +130,18 @@ this policy and related training.
 
 This section describes how this policy is kept accurate and in force.
 
-**Scheduled review.** Office Manager must review this policy at least once every
-12 months. Each review must check that the list of approved tools is
-current, that the rules still match how the company uses AI, and that reported incidents have been
-taken into account.
+**Scheduled review.** Office Manager must review this policy at least once every 12 months. 
+Each review must check that the list of approved tools is current, that the rules still match how the 
+company uses AI, and that reported incidents have been taken into account.
 
 **Review outside the schedule.** The policy must also be reviewed promptly when any of the following
 occurs:
-- A new AI tool is proposed for company use, or an appoved tool changes how it handles data.
+- A new AI tool is proposed for company use, or an approved tool changes how it handles data.
 - A significant incident takes place.
 - A law, regulation, contract, or industry requirement that affects AI use changes.
 - The company starts using AI for a new purpose, such as decisions about people.
 
-**Approval and versions.** Changes to this policy must be appoved by company leadership before
+**Approval and versions.** Changes to this policy must be approved by company leadership before
 they take effect. Each version must record its date and a short summary of what changed, and
 earlier versions must be kept.
 

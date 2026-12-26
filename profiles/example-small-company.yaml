@@ -1,6 +1,5 @@
 company:
   name: Example Company
-  size: 25
   industry: Healthcare
 data:
   handles_customer_data: true

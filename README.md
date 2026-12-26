@@ -1,10 +1,10 @@
 # AI Policy Kit
 
-This tool generates a sample AI acceptable use policy for a business. It is meant for small companies that have no compliance or AI professionals on staff. The generated policy covers approved tools, data handling, AI meeting tools, incident reporting, and policy review.
+This tool generates a sample AI acceptable use policy for a business. It is meant for small companies that have no compliance or AI professionals on staff. The generated policy covers approved tools, data handling, AI meeting tools, incident reporting, policy review, regulatory requirements and decisions that affect people.
 
 > **Important:** The output is a draft and is not legal advice. Review it against local law, industry requirements, and your own situation before adopting it.
 
-**Status:** v0.1, early release. Tested with Python 3.13.
+**Status:** v0.2, early release. Tested with Python 3.13.
 
 ## Quick start
 
@@ -40,7 +40,6 @@ Each question changes the generated policy.
 | Field | Type | What it changes |
 |---|---|---|
 | company.name | text | Company name in the policy header |
-| company.size | number | Not used by a template yet |
 | company.industry | text | Printed in the policy header |
 | compliance.frameworks | text | Adds framework-specific requirements. Allowed values: hipaa, pci_dss |
 | data.handles_customer_data | true/false | Adds a rule against entering customer information into unapproved AI tools |
@@ -59,7 +58,7 @@ Each question changes the generated policy.
 
 ## Discovery
 
-The tool can also look for AI services a company is already using. Give it a plain text file of domains seen on the network, one domain per line. Lines starting with `#` are ignored.
+The tool can also look for AI services a company is already using as well as approved tools not seen on the network. Give it a plain text file of domains seen on the network, one domain per line. Lines starting with `#` are ignored.
 
 ```bash
 python src/cli.py --profile my-profile.yaml --domains my-domains.txt --out my-policy.md
@@ -81,6 +80,7 @@ The report lists AI services that are approved in your profile, and AI services 
 - The templates are general. They do not address rules specific to a country, state, or industry, and they have not been reviewed by a lawyer (see the notice at the top).
 - v0.1 is clone-and-run. It cannot yet be installed with pip.
 - Framework clauses are general and not legal advice.
+- Discovery cannot search a path, this can be a problem when AI tools can be accessed via a general website like Grok via X.
 ## Contributing
 
 - Add services to `data/ai_services.yaml`.
