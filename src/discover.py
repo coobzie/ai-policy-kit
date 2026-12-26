@@ -9,14 +9,19 @@ def load_services():
 		return yaml.safe_load(f)
 
 
-def read_domains(path):
+def parse_domains(text):
 	domains = []
-	for line in Path(path).read_text().splitlines():
+	for line in text.splitlines():
 		line = line.strip().lower().rstrip('.')
 		if line and not line.startswith('#'):
 			domains.append(line)
 	return domains
 
+
+def read_domains(path):
+	return parse_domains(Path(path).read_text())
+
+	
 def domain_matches(domain, known):
 	return domain == known or domain.endswith('.' + known)
 

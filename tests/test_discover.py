@@ -1,4 +1,4 @@
-from discover import domain_matches, find_services, split_by_approval, approved_but_unseen, load_services
+from discover import domain_matches, find_services, split_by_approval, approved_but_unseen, load_services, parse_domains, read_domains
 
 SERVICES = [{'name': 'ChatGPT', 'domains': ['chatgpt.com']}]
 
@@ -59,3 +59,14 @@ def test_no_domain_is_listed_under_two_services():
 	for service in load_services():
 		all_domains.extend(service['domains'])
 	assert len(all_domains) == len(set(all_domains)), 'a domain appears more than once'
+
+def test_parse_domains_cleans_input():
+	text = '# comment\n\nChatGPT.com\n  www.claude.ai.  \n'
+	assert parse_domains(text) == ['chatgpt.com', 'www.claude.ai']
+
+def test_read_domains_matches_parse_domains(tmp_path):
+	f = tmp_path / 'domains.txt'
+	f.write_text('Example.com\n')
+	assert read_domains(str(f)) == ['example.com']
+
+
