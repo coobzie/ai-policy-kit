@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Policy Kit</title>
+    <link rel="stylesheet
+      href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import {mount} from "https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js";
+      mount(
+        {
+          requirements: ["pyyaml", "jinja2"],
+          entrypoint: "hello.py",
+          files: {
+            "hello.py": `
+import streamlit as st
+import yaml
+import jinja2
+from importlib.metadata import version
+
+st.title("AI Policy Kit - browser test")
+st.write("PyYAML", version("pyyaml"))
+st.write("Jinja2", version("jinja2"))
+`,
+          },
+        },
+        document.getElementById("root"),
+      );
+    </script>
+  </body>
+</html>
+
+        
