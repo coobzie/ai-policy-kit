@@ -4,7 +4,13 @@ This tool generates a sample AI acceptable use policy for a business. It is mean
 
 > **Important:** The output is a draft and is not legal advice. Review it against local law, industry requirements, and your own situation before adopting it.
 
-**Status:** v0.3, early release. Tested with Python 3.13.
+**Status:** v0.4. Tested with Python 3.13.
+
+## Try it in your browser
+
+**https://coobzie.github.io/ai-policy-kit/web/**
+
+No install, account, or CLI. Fill in the form, download a draft policy, and optionally upload a list of domains to see which AI tools your network has been reaching. Your answers and uploaded files are processed in your browser and are not sent to me. The page does load its code libraries from a public CDN.
 
 ## Quick start
 
