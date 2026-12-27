@@ -9,25 +9,37 @@
   <body>
     <div id="root"></div>
     <script type="module">
-      import {mount} from "https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js";
+      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js";
+      const paths = [
+        "src/ui.py",
+        "src/render.py",
+        "src/validate.py",
+        "src/discover.py",
+        "data/ai_services.yaml",
+        "templates/header.md.j2",
+        "templates/approved_tools.md.j2",
+        "templates/data_handling.md.j2",
+        "templates/regulatory.md.j2",
+        "templates/meetings.md.j2",
+        "templates/ai_decisions.md.j2",
+        "templates/incident_reporting.md.j2",
+        "templates/review.md.j2",
+      ];
+
+
+      const files = {};
+      for (const p of paths) {
+        files[p] = { url: "../" + p };
+      }
+
+
       mount(
         {
           requirements: ["pyyaml", "jinja2"],
-          entrypoint: "hello.py",
-          files: {
-            "hello.py": `
-import streamlit as st
-import yaml
-import jinja2
-from importlib.metadata import version
-
-st.title("AI Policy Kit - browser test")
-st.write("PyYAML", version("pyyaml"))
-st.write("Jinja2", version("jinja2"))
-`,
-          },
+          entrypoint: "src/ui.py",
+          files: files,
         },
-        document.getElementById("root"),
+        document.getElementById("root")
       );
     </script>
   </body>
