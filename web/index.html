@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Policy Kit</title>
+    <link rel="stylesheet
+      href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js";
+      const paths = [
+        "src/ui.py",
+        "src/render.py",
+        "src/validate.py",
+        "src/discover.py",
+        "data/ai_services.yaml",
+        "templates/header.md.j2",
+        "templates/approved_tools.md.j2",
+        "templates/data_handling.md.j2",
+        "templates/regulatory.md.j2",
+        "templates/meetings.md.j2",
+        "templates/ai_decisions.md.j2",
+        "templates/incident_reporting.md.j2",
+        "templates/review.md.j2",
+      ];
+
+
+      const files = {};
+      for (const p of paths) {
+        files[p] = { url: "../" + p };
+      }
+
+
+      mount(
+        {
+          requirements: ["pyyaml", "jinja2"],
+          entrypoint: "src/ui.py",
+          files: files,
+        },
+        document.getElementById("root")
+      );
+    </script>
+  </body>
+</html>
+
+        
